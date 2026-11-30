@@ -64,5 +64,7 @@ fi
 aws s3 sync "$OUT" "s3://$BUCKET" --delete --exclude '*.html' --cache-control 'public, max-age=86400' --only-show-errors
 aws s3 sync "$OUT" "s3://$BUCKET" --delete --exclude '*' --include '*.html' --cache-control 'no-cache' \
   --content-type 'text/html; charset=utf-8' --only-show-errors
-aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths '/*' --query 'Invalidation.Id' --output text >/dev/null
+INVALIDATION=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths '/*' --query 'Invalidation.Id' --output text)
+# Wait until edge caches are cleared, so the smoke checks that follow see this build.
+aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$INVALIDATION"
 echo "$STAGE site now serves homepage $SHA (https://$(out DistributionDomain))"
