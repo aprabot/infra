@@ -25,7 +25,10 @@ check 'API campaigns (no token)'    "$API/amplify-campaigns" 401
 check 'API OAuth status (no token)' "$API/amplify-oauth/status" 401
 if [ "$STAGE" != prod ]; then
   POOL=$(python3 -c "import json; print(json.load(open('$INFRA/stages.json'))['$STAGE']['userPoolId'])")
-  if curl -s --max-time 20 "https://$SITE/js/auth.js" | grep -qF "$POOL"; then echo "ok    site uses the $STAGE user pool"
+  # Read the whole file first: grep -q quits at the first match, which can
+  # kill curl mid-download and, under pipefail, fail a check that passed.
+  AUTH_JS=$(curl -s --max-time 20 "https://$SITE/js/auth.js" || true)
+  if grep -qF "$POOL" <<<"$AUTH_JS"; then echo "ok    site uses the $STAGE user pool"
   else echo "FAIL  site doesn't use the $STAGE user pool"; FAIL=1; fi
 fi
 exit $FAIL
