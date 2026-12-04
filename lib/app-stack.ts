@@ -65,7 +65,7 @@ const functions = (st: Stage, local: LocalConfig): Record<string, FnSpec> => {
   'insights-api': { role: 'ForecastRole', memory: 128, timeout: 10,
     env: { BUCKET_NAME: bucketName_, INSIGHTS_KEY: 'insights/latest.json' } },
   'chat-api': { role: 'ForecastRole', memory: 256, timeout: 30, env: { BUCKET_NAME: bucketName_,
-    FORECAST_KEY: 'forecast/latest.json', MODEL_ID: 'amazon.nova-lite-v1:0', BEDROCK_REGION: 'us-west-2' } },
+    FORECAST_KEY: 'forecast/latest.json', MODEL_ID: 'us.amazon.nova-pro-v1:0', BEDROCK_REGION: 'us-west-2' } },
   'scenarios-api': { role: 'ScenarioRole', memory: 256, timeout: 15,
     env: { BUCKET_NAME: bucketName_, RUNNER_FUNCTION: 'aprabot-scenario-runner' } },
   'scenario-runner': { role: 'ScenarioRole', memory: 3008, timeout: 900, tmp: 1024,
