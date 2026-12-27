@@ -23,7 +23,7 @@ FORECAST_COMMIT = {'scenario-runner': 'c266c89', 'explain-runner': '3965619'}
 # The new models (pipeline.py: client model days 1-28, demand model days 29-84), from branch
 # pipeline/1. Packaged beside the old forecast.py, in /var/task/pipeline/, because both have a
 # forecast.py. scenario-runner uses them only for organizations switched to them.
-PIPELINE_COMMIT = {'scenario-runner': 'd08a332'}
+PIPELINE_COMMIT = {'scenario-runner': '1128302'}
 PIPELINE_FILES = ['pipeline.py', 'baseline.py', 'demand.py', 'forecast.py', 'weather.py', 'discount.py',
                   'saved_models.py', 'mem_utils.py', 'score_matrix.py', 'data/external/holiday.tsv']
 PLAIN = ['forecast-api', 'insights-api', 'scenarios-api', 'amplify-oauth', 'amplify-campaigns',
