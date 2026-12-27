@@ -68,7 +68,7 @@ const functions = (st: Stage, local: LocalConfig): Record<string, FnSpec> => {
     FORECAST_KEY: 'forecast/latest.json', MODEL_ID: 'us.amazon.nova-pro-v1:0', BEDROCK_REGION: 'us-west-2' } },
   'scenarios-api': { role: 'ScenarioRole', memory: 256, timeout: 15,
     env: { BUCKET_NAME: bucketName_, RUNNER_FUNCTION: 'aprabot-scenario-runner' } },
-  'scenario-runner': { role: 'ScenarioRole', memory: 6144, timeout: 900, tmp: 4096,
+  'scenario-runner': { role: 'ScenarioRole', memory: 3008, timeout: 900, tmp: 4096,
     env: { BUCKET_NAME: bucketName_, LD_LIBRARY_PATH: '/var/task/lib', AMPLIFY_TABLE_NAME: tableName } },
   'explain-runner': { role: 'ScenarioRole', memory: 3008, timeout: 900, tmp: 1024,
     env: { BUCKET_NAME: bucketName_, LD_LIBRARY_PATH: '/var/task/lib' } },
