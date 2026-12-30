@@ -64,7 +64,10 @@ const functions = (st: Stage, local: LocalConfig): Record<string, FnSpec> => {
     env: { BUCKET_NAME: bucketName_, FORECAST_KEY: 'forecast/latest.json' } },
   'insights-api': { role: 'ForecastRole', memory: 128, timeout: 10,
     env: { BUCKET_NAME: bucketName_, INSIGHTS_KEY: 'insights/latest.json' } },
-  'chat-api': { role: 'ForecastRole', memory: 256, timeout: 30, env: { BUCKET_NAME: bucketName_,
+  // 120 s and 1 GB: the async 'generate_insights' task (approval -> AI Insights brief) reads the
+  // whole forecast and calls Bedrock, and timed out at 30 s / 256 MB, so no brief was written.
+  // Chat requests stay capped at 30 s by their API Gateway integration timeout.
+  'chat-api': { role: 'ForecastRole', memory: 1024, timeout: 120, env: { BUCKET_NAME: bucketName_,
     FORECAST_KEY: 'forecast/latest.json', MODEL_ID: 'us.amazon.nova-pro-v1:0', BEDROCK_REGION: 'us-west-2' } },
   'scenarios-api': { role: 'ScenarioRole', memory: 256, timeout: 15,
     env: { BUCKET_NAME: bucketName_, RUNNER_FUNCTION: 'aprabot-scenario-runner' } },
